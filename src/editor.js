@@ -141,16 +141,17 @@ export const createEditor = (
 
 // Utility functions
 
-const throttle =
-  (fn, delay = 0, handled = false) =>
-  (...args) => {
-    if (handled) return;
-    if (typeof fn === "number") [fn, delay] = [delay, fn];
-
-    handled = true;
-    requestAnimationFrame(() => (handled = false));
-    return fn(...args);
+const throttle = (fn) => {
+  let pending = false;
+  return (...args) => {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      fn(...args);
+    });
   };
+};
 
 const insert = (element, text) => {
   const activeElement = document.activeElement;
